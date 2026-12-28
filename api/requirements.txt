@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pandas
+numpy
+lightgbm
+scikit-learn
+SQLAlchemy>=2.0,<3.0
+psycopg[binary]>=3.2
+reportlab>=4.2,<5

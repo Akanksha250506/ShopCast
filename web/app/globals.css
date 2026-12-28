@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --shopcast-cream: #FAF7F2;
+  --shopcast-green: #12372A;
+  --shopcast-lime: #C6F36B;
+  --shopcast-warning: #FF7A45;
+  background: var(--shopcast-cream);
+  color: var(--shopcast-green);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--shopcast-cream);
+  color: var(--shopcast-green);
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.display-heading {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--shopcast-lime);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--shopcast-lime);
+  color: var(--shopcast-green);
+}
+
+.dashboard-card {
+  border-color: #e8e1d6;
+  background: #fffefb;
+  box-shadow: 0 8px 26px -25px rgb(18 55 42 / .35);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.feature-card:hover,
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -27px rgb(18 55 42 / .35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  a:hover,
+  button:hover,
+  .feature-card:hover,
+  .dashboard-card:hover {
+    transform: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #bill-print-view,
+  #bill-print-view * {
+    visibility: visible !important;
+  }
+
+  #bill-print-view {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #bill-print-view .no-print {
+    display: none !important;
+  }
+}
